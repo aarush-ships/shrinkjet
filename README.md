@@ -11,7 +11,6 @@
   <a href="#why-shrinkjet"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
   <img alt="FOSS" src="https://img.shields.io/badge/FOSS-F--Droid%20ready-1D4ED8?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square"></a>
-  <a href="https://github.com/aarush-ships/shrinkjet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/shrinkjet?color=1D4ED8&style=flat-square"></a>
 </p>
 
 <p align="center"><a href="#why-shrinkjet">Why ShrinkJet</a> · <a href="#download">Download</a> · <a href="#build-apk">Build</a></p>

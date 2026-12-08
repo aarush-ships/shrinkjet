@@ -1,4 +1,22 @@
-# ShrinkJet
+<p align="center"><img src="docs/logo.svg" width="112" height="112" alt="ShrinkJet logo"></p>
+
+<h1 align="center">ShrinkJet</h1>
+
+<p align="center"><strong>Compress and trim videos on Android, fully offline, using your phone's hardware encoder.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/aarush-ships/shrinkjet/actions/workflows/build-apk.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/shrinkjet/build-apk.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
+  <a href="https://github.com/aarush-ships/shrinkjet/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/aarush-ships/shrinkjet?color=1D4ED8&style=flat-square&label=release"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
+  <a href="#why-shrinkjet"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
+  <img alt="FOSS" src="https://img.shields.io/badge/FOSS-F--Droid%20ready-1D4ED8?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square"></a>
+  <a href="https://github.com/aarush-ships/shrinkjet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/shrinkjet?color=1D4ED8&style=flat-square"></a>
+</p>
+
+<p align="center"><a href="#why-shrinkjet">Why ShrinkJet</a> · <a href="#download">Download</a> · <a href="#build-apk">Build</a></p>
+
+---
 
 100% offline, hardware-accelerated FOSS Android video compressor and trimmer built with **Kotlin + Jetpack Compose + AndroidX Media3 Transformer** (`MediaCodec`).
 

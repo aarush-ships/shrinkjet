@@ -217,19 +217,30 @@ class Media3CompressionEngine(private val context: Context) {
             val resolver = context.contentResolver
             val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
                 ?: error("MediaStore insert failed")
-            resolver.openOutputStream(uri)?.use { out ->
-                FileInputStream(tempFile).use { it.copyTo(out) }
-            } ?: error("MediaStore stream open failed")
+            try {
+                resolver.openOutputStream(uri)?.use { out ->
+                    FileInputStream(tempFile).use { it.copyTo(out) }
+                } ?: error("MediaStore stream open failed")
 
-            values.clear()
-            values.put(MediaStore.Video.Media.IS_PENDING, 0)
-            resolver.update(uri, values, null, null)
-            return uri
+                values.clear()
+                values.put(MediaStore.Video.Media.IS_PENDING, 0)
+                if (resolver.update(uri, values, null, null) != 1) error("MediaStore publish failed")
+                return uri
+            } catch (t: Throwable) {
+                // Don't leave a hidden, half-written pending entry behind in the gallery.
+                runCatching { resolver.delete(uri, null, null) }
+                throw t
+            }
         }
 
         val dir = File(context.getExternalFilesDir(Environment.DIRECTORY_MOVIES), "ShrinkJet").apply { mkdirs() }
         val dest = File(dir, outName)
-        FileInputStream(tempFile).use { input -> FileOutputStream(dest).use { input.copyTo(it) } }
+        try {
+            FileInputStream(tempFile).use { input -> FileOutputStream(dest).use { input.copyTo(it) } }
+        } catch (t: Throwable) {
+            dest.delete()
+            throw t
+        }
         if (dateTakenMs != null) dest.setLastModified(dateTakenMs)
         return Uri.fromFile(dest)
     }
